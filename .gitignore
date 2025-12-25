@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# База данных
+*.db
+*.sqlite
+*.sqlite3
+forchik_bot.db
+
+# Переменные окружения
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Логи
+*.log
+logs/
+bot_stdout.log
+bot_stderr.log
+
+# Временные файлы
+*.tmp
+*.bak
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# NSSM
+nssm.exe
+nssm-*.zip

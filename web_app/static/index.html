@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки бота Форчик</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ Настройки бота</h1>
+            <div class="chat-info" id="chat-info"></div>
+        </header>
+        
+        <nav class="tabs">
+            <button class="tab active" data-tab="prices" onclick="switchTab('prices')">💰 Цены</button>
+            <button class="tab" data-tab="roles" onclick="switchTab('roles')">🛡️ Роли</button>
+            <button class="tab" data-tab="privileges" onclick="switchTab('privileges')">⭐ Привилегии</button>
+        </nav>
+        
+        <div id="prices-tab" class="tab-content active">
+            <div class="search-bar">
+                <input type="text" id="search" placeholder="🔍 Поиск команды..." oninput="filterCommands()">
+                <select id="category-filter" onchange="filterCommands()">
+                    <option value="">Все категории</option>
+                    <option value="VIP">VIP</option>
+                    <option value="Модерация">Модерация</option>
+                    <option value="Социальные">Социальные</option>
+                    <option value="Бизнес">Бизнес</option>
+                    <option value="Опросы">Опросы</option>
+                    <option value="Кланы">Кланы</option>
+                </select>
+            </div>
+            
+            <div class="commands-grid" id="commands-list">
+                <div class="loading">Загрузка команд...</div>
+            </div>
+        </div>
+        
+        <div id="roles-tab" class="tab-content">
+            <div class="role-hierarchy">
+                <h2>Иерархия ролей</h2>
+                <div class="role-list" id="role-list">
+                    <div class="role-item">
+                        <span class="role-name">👑 Owner</span>
+                        <span class="role-level">10</span>
+                    </div>
+                    <div class="role-item">
+                        <span class="role-name">⭐ Creator</span>
+                        <span class="role-level">9</span>
+                    </div>
+                    <div class="role-item">
+                        <span class="role-name">🛡️ Admin</span>
+                        <span class="role-level">8</span>
+                    </div>
+                    <div class="role-item">
+                        <span class="role-name">⚡ Moderator</span>
+                        <span class="role-level">7</span>
+                    </div>
+                    <div class="role-item">
+                        <span class="role-name">🤝 Helper</span>
+                        <span class="role-level">6</span>
+                    </div>
+                    <div class="role-item">
+                        <span class="role-name">💎 VIP</span>
+                        <span class="role-level">5</span>
+                    </div>
+                    <div class="role-item">
+                        <span class="role-name">🎖️ Veteran</span>
+                        <span class="role-level">4</span>
+                    </div>
+                    <div class="role-item">
+                        <span class="role-name">⭐ Active</span>
+                        <span class="role-level">3</span>
+                    </div>
+                    <div class="role-item">
+                        <span class="role-name">👤 Member</span>
+                        <span class="role-level">1</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="command-roles">
+                <h2>Требования к ролям для команд</h2>
+                <div id="command-roles-list">
+                    <!-- Динамически загружаемые команды с выбором ролей -->
+                </div>
+            </div>
+        </div>
+        
+        <div id="privileges-tab" class="tab-content">
+            <div class="vip-settings">
+                <h2>VIP привилегии</h2>
+                <div class="settings-group">
+                    <label>
+                        Множитель заработка:
+                        <input type="number" id="vip-earn-multiplier" step="0.1" min="1" max="3" value="1.2">
+                    </label>
+                    <label>
+                        Скидка на команды (%):
+                        <input type="number" id="vip-discount" step="1" min="0" max="100" value="10">
+                    </label>
+                    <button onclick="saveVipBenefits()">💾 Сохранить VIP настройки</button>
+                </div>
+            </div>
+            
+            <div class="level-settings">
+                <h2>Привилегии по уровням</h2>
+                <div class="level-benefits" id="level-benefits">
+                    <div class="loading">Настройки уровней будут здесь...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="toast" id="toast"></div>
+    
+    <script src="/static/app.js"></script>
+</body>
+</html>
+
+

@@ -4,12 +4,17 @@ services:
     env: python
     buildCommand: pip install -r requirements.txt
     startCommand: python main.py
+    rootDir: forchik_bot
     envVars:
       - key: BOT_TOKEN
         sync: false
+        # Установите токен бота в настройках Render после деплоя
       - key: DATABASE_PATH
         value: forchik_bot.db
       - key: LOG_LEVEL
         value: INFO
+      - key: ADMIN_IDS
+        sync: false
+        # ID администраторов через запятую (опционально)
 
 

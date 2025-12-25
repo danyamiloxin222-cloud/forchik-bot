@@ -1,0 +1,20 @@
+# fly.toml для Fly.io
+app = "forchik-bot"
+primary_region = "iad"
+
+[build]
+
+[env]
+  DATABASE_PATH = "/data/forchik_bot.db"
+
+[[services]]
+  internal_port = 8080
+  protocol = "tcp"
+
+  [[services.volumes]]
+    source = "forchik_data"
+    destination = "/data"
+
+[deploy]
+  strategy = "immediate"
+
